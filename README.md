@@ -17,6 +17,10 @@ The same GPU, model and quantization can produce very different speeds depending
 - **Comparability rules:** which results count as like-for-like.
 - **Trust labels and plausibility checks:** how results are verified, flagged or held for review.
 
+## Neutrality
+
+Nobody can pay for results. See the [Neutrality Pledge](NEUTRALITY.md).
+
 ## Related repos
 
 - [isometron/cli](https://github.com/isometron/cli): the benchmark CLI that implements this methodology.
