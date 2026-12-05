@@ -2,7 +2,7 @@
 
 How Isometron measures local LLM performance: what gets tested, how tests run, what gets recorded, and how results are compared.
 
-> **Status:** the v0.1 spec is in progress. Comments and proposals are welcome as GitHub issues.
+> **Status:** [spec v0.1](spec-v0.1.md) is a draft for public comment. Comments and proposals are welcome as GitHub issues.
 
 ## Why a published methodology
 
