@@ -1,0 +1,16 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1
+      - name: Validate the example result against the schema
+        run: uvx check-jsonschema --schemafile spec/v0.1/result.schema.json spec/v0.1/examples/result-example.json
+      - name: Check models.json is valid JSON
+        run: python3 -m json.tool spec/v0.1/models.json > /dev/null

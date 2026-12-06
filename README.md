@@ -8,14 +8,19 @@ How Isometron measures local LLM performance: what gets tested, how tests run, w
 
 The same GPU, model and quantization can produce very different speeds depending on the runtime build, the prompt length, the context depth and a dozen settings that usually go unrecorded. Isometron results are only useful if they are measured the same way and labeled with everything that affects speed. This repo is where that method is defined, versioned and debated in public.
 
-## What the spec will cover
+## What the spec covers
 
 - **Standard model set and quantizations** used for comparable results.
-- **Context depths** (0, 8K, 32K, and 64K where memory allows) and the fixed prompt and output lengths at each depth.
+- **Context depths** (0, 8K, 32K) and the fixed prompt and output lengths at each depth.
 - **Repetitions and warm-up**, and how results are summarized (median and spread).
-- **Settings recorded for every run:** runtime build, backend, driver, OS, flash attention, KV-cache type, batch sizes, threads, offloaded layers, power limit and temperatures.
+- **Settings recorded for every run:** runtime build, backend, driver, OS, flash attention, KV-cache type, batch sizes, threads and offloaded layers.
 - **Comparability rules:** which results count as like-for-like.
 - **Trust labels and plausibility checks:** how results are verified, flagged or held for review.
+
+## Machine-readable files
+
+- [`spec/v0.1/models.json`](spec/v0.1/models.json): the standard model set, with every pinned file's repository, revision, size and SHA-256.
+- [`spec/v0.1/result.schema.json`](spec/v0.1/result.schema.json): the JSON Schema every result file must match (see the [example](spec/v0.1/examples/result-example.json)).
 
 ## Neutrality
 
