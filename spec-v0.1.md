@@ -167,6 +167,18 @@ Every published number states:
 - This spec uses version numbers (v0.1, v0.2, …). Every result records the version it was measured under and is only compared with results from the same version.
 - Changes are proposed and discussed in public as GitHub issues in this repository, and every new version lists what changed and why.
 - Pinned model files do not change within a version. If a pinned file disappears from Hugging Face, Isometron will mirror it where its license allows, or replace it in the next version.
+- Clarifications explain how results are compared and shown, never how they are measured, so results stay comparable within the version. They are dated and listed below.
+
+## Clarifications (December 2026)
+
+These explain how sections 8 and 9 are applied. They don't change how anything is measured.
+
+1. **"Unstable" applies to one measurement, not the whole run.** A measurement is one metric (PP or TG) at one depth. When its standard deviation is more than 10% of its median, that measurement alone is labeled unstable and left out of comparisons; the run's other measurements are compared as normal. (Section 8, rule 5; section 9, "Unstable runs".)
+2. **What the 60-day rule measures from.** The dates compared are the runtime builds' release dates, not the dates the results were measured.
+   - When many results are shown together, such as a ranking or a results table, the reference is the newest build among them. Results on builds released more than 60 days before it are listed separately, with a note.
+   - When two results are compared directly and their builds were released more than 60 days apart, they are shown side by side with a note naming both builds, and without an "N× faster" figure.
+
+   (Section 8, rule 6.)
 
 ## 12. Planned for Later Versions
 
