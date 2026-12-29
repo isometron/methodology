@@ -1,0 +1,4 @@
+machine: Apple M4, 16 GB, macOS 27.2.1
+llama-bench: version: 1.1.1-dev (build 13041, commit 56354d960)
+model: Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+heat: 5 min of depth-8K load before each rest; rests: 0 30 60 120 300 s; start rest: 10 min; sustained curve: 15 min

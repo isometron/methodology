@@ -1,0 +1,20 @@
+22:49:14  Resting 10 min so the Mac starts cool
+22:59:14  Measuring the cool baseline
+22:59:54  Heating for 5 min
+23:05:40  Resting 0 s
+23:05:40  Measuring after a 0 s rest
+23:06:24  Heating for 5 min
+23:11:30  Resting 30 s
+23:12:00  Measuring after a 30 s rest
+23:12:39  Heating for 5 min
+23:17:55  Resting 60 s
+23:18:55  Measuring after a 60 s rest
+23:19:32  Heating for 5 min
+23:24:55  Resting 120 s
+23:26:55  Measuring after a 120 s rest
+23:27:33  Heating for 5 min
+23:32:42  Resting 300 s
+23:37:42  Measuring after a 300 s rest
+23:38:22  Resting 10 min before the sustained curve
+23:48:22  Sustained curve: writing speed back to back for 15 min
+00:03:24  Done. Summary:
