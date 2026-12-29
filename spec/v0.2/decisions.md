@@ -157,7 +157,7 @@
 
 ## 10. Power and temperature — decided 2026-12-28
 
-**Change:** during each measurement, record power and temperature **where the platform reports them without admin rights**, each labelled with its **scope**, as supporting data in the result file:
+**Change:** before and after each measurement, record power and temperature **where the platform reports them without admin rights**, each labelled with its **scope**, as supporting data in the result file:
 - NVIDIA: GPU card power and GPU temperature (`nvidia-smi`);
 - MacBook on AC power: whole-computer input power (macOS battery telemetry, `SystemPowerIn`); no chip temperature without admin rights;
 - Raspberry Pi 5: board power rails and chip temperature (`vcgencmd`);
@@ -171,7 +171,7 @@
 
 **Memory (change):** each result file records, per depth, the memory llama.cpp reserves, read from its log: model buffers, context (KV) cache and working (compute) buffers, and their total. Labelled "memory reserved by llama.cpp": precise and the same across machines for the same file and settings, but not the operating system's peak and not including other apps.
 
-Example (M4 MacBook Air, qwen3-4b, v0.1 log): model 2,680 MiB; context cache 72 / 1,224 / 4,680 MiB at 0 / 8K / 32K; working buffers ~350 MiB; total ~3.1 / ~4.2 / ~7.7 GB.
+Example (M4 MacBook Air, qwen3-4b, v0.1 log): model 2,680 MiB; context cache 72 / 1,224 / 4,680 MiB at 0 / 8K / 32K; working buffers ~350 MiB; total ~3.3 / ~4.5 / ~8.1 GB.
 
 **Time to first token (definition, no new measurement):** prompt tokens ÷ PP at that depth. E.g. a 512-token prompt on that Mac: ~1.6 s in a fresh conversation (PP 317 t/s), ~7.3 s at 32K (PP 70 t/s). The spec states the formula; the site may show it.
 
@@ -195,7 +195,7 @@ Example (M4 MacBook Air, qwen3-4b, v0.1 log): model 2,680 MiB; context cache 72 
 
 ## 14. Predicting "did not fit" — decided 2026-12-28
 
-**Change:** the spec publishes, for each standard model and depth, the **memory needed** (memory reserved by llama.cpp, item 11, measured once on reference runs with the pinned build). Before each depth, the CLI compares it with the machine's usable memory (with a margin); a depth that can't fit isn't attempted and is recorded as **"did not fit (predicted)"** with both figures, e.g. "needs ~7.7 GB, ~6.2 GB usable". A depth that was attempted and failed stays **"did not fit"**. Either way, results say which it was.
+**Change:** the spec publishes, for each standard model and depth, the **memory needed** (memory reserved by llama.cpp, item 11, measured once on reference runs with the pinned build). Before each depth, the CLI compares it with the machine's usable memory (with a margin); a depth that can't fit isn't attempted and is recorded as **"did not fit (predicted)"** with both figures, e.g. "needs ~8.1 GB, ~6.2 GB usable". A depth that was attempted and failed stays **"did not fit"**. Either way, results say which it was.
 
 **Why:** the v0.1 CLI estimated fit as file size + 10% + a flat 1 GB for the context cache, far too low at depth (qwen3-4b's cache alone is ~4.7 GB at 32K). The Raspberry Pi 5 spent about two hours at 32K before the system killed it (v0.1 run, 18 December 2026). Measured per-depth figures make the prediction exact enough to skip such depths.
 

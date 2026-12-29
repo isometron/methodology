@@ -27,7 +27,7 @@ In **tokens per second**:
 | **Sustained TG** | Generation speed after 10 minutes of continuous generation, and how far it dropped from the first minute | Once per machine (section 5) |
 
 Also reported, without being measured separately:
-- **Memory needed** at each depth: the memory llama.cpp reserves for the model, its context (KV) cache and its working buffers, read from its log (section 8).
+- **Memory needed** at each depth: the memory llama.cpp reserves for the model, its context (KV) cache and its working buffers, read from its log (section 8). Result files give it in MiB (2²⁰ bytes); where this spec or the site writes GB, it means 10⁹ bytes.
 - **Time to first token** for a prompt of *N* tokens at a depth: *N* ÷ PP at that depth. For example, a 512-token prompt at 317 t/s takes about 1.6 s.
 
 ## 3. Test Matrix
@@ -156,7 +156,7 @@ The quantization is **Q4_K_M**, except for the two gpt-oss models, which use Ope
 | **Results** | For each depth and metric: median and standard deviation of repeats 3–7, all 7 raw values, and any note (section 10); or "did not fit" / "did not fit (predicted)" with the memory figures |
 | **Sustained speed** | Every TG value of the 10-minute test with its time, the sustained TG and the drop |
 | **Memory** | For each depth: memory reserved by llama.cpp for the model, the context cache and the working buffers, and the total, as read from its log |
-| **Power and temperature** | Where the platform reports them without admin rights, read during each measurement and labelled with their **scope**: GPU card power and temperature (NVIDIA); whole-computer input power (MacBooks on AC power); board power and chip temperature (Raspberry Pi 5). Throttle reports where reliable (NVIDIA clock-throttle reasons; Raspberry Pi throttle flags) |
+| **Power and temperature** | Where the platform reports them without admin rights, read before and after each measurement and labelled with their **scope**: GPU card power and temperature (NVIDIA); whole-computer input power (MacBooks on AC power); board power and chip temperature (Raspberry Pi 5). Throttle reports where reliable (NVIDIA clock-throttle reasons; Raspberry Pi throttle flags) |
 | **Raw log** | The runtime's output, with the privacy scrubbing below applied, **except** two kinds of verbose debug line, which are left out and **counted**: `llama_graph_n_input_tensors: …` (compute-graph wiring, repeated for every test) and `create_tensor: loading tensor …` (one line per weight tensor at load) |
 
 **Never recorded:** hostname, username, serial numbers, IP addresses, or personal file paths. The CLI replaces the user's home folder with `~`, and the username with `<user>` where it appears as a folder name, in the raw log before saving.
@@ -240,7 +240,7 @@ Each change was decided from real v0.1 runs on an M4 MacBook Air 16 GB, an RTX 4
 | 3 | Sustained speed | New metric: 10 minutes of continuous generation | Slowing when hot is real information: the MacBook Air held 36.5 t/s for 3 minutes, then fell 16% by minute 10 and 18.5% by minute 15 |
 | 4 | "Slowed during measurement" note | New, shown with the result | A steady slide within a measurement is noted, not hidden. macOS reported no thermal warning while the Mac ran 19% slower, so the note is based on the measurements |
 | 5 | Raw log | Full output → two verbose debug line types left out and counted | They were 75–92% of every log; a qwen3-4b result file drops from ~1.3 MB to ~95 KB. No check uses them |
-| 6 | Memory and time to first token | New: memory per depth recorded; time to first token defined | Read from llama.cpp's log at no extra cost (qwen3-4b on the Mac: ~3.1 / ~4.2 / ~7.7 GB at 0 / 8K / 32K) |
+| 6 | Memory and time to first token | New: memory per depth recorded; time to first token defined | Read from llama.cpp's log at no extra cost (qwen3-4b on the Mac: ~3.3 / ~4.5 / ~8.1 GB at 0 / 8K / 32K) |
 | 7 | "Did not fit (predicted)" | New | The v0.1 CLI's memory estimate ignored how the context cache grows with depth; a Raspberry Pi 5 spent about two hours at 32K before the system killed the run |
 | 8 | Power and temperature | New: recorded where available, labelled by scope | Not compared: a GPU card's power and a whole computer's power are different things |
 | 9 | Pinned llama.cpp | Daily build b13041 → stable release v1.2.0 (b13368) | llama.cpp now publishes tested stable releases; package managers track them, so more people already have the pinned build |
