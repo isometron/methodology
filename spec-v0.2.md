@@ -77,13 +77,15 @@ The pinned build is **llama.cpp v1.2.0** (daily build b13368), under the pinning
 | Flash attention | On (recorded as off where the backend does not support it) | `-fa on` |
 | KV cache | f16, not quantized | `-ctk f16 -ctv f16` |
 | Batch / micro-batch | 2048 / 512 | `-b 2048 -ub 512` |
-| Threads | Runtime default | (not set) |
+| Threads | llama.cpp's default, **capped at the CPUs the process may use**: a container's CPU quota (floored to whole CPUs, at least 1) or the CPUs in the process's affinity mask, whichever is fewer, when that is fewer than the machine's CPUs | `-t N` only when capped; otherwise not set |
 | Speculative decoding | Off | (not used) |
 | Multi-GPU split | Runtime default (layer split), recorded | (not set) |
 | Repetitions | 7, after the default warm-up | `-r 7` |
 | Log | Verbose, so the settings actually used can be read | `-v` |
 
-Each depth is run on its own, so the cool-down pause can come before it. Reference command for one model at one depth:
+**Why threads are capped:** llama.cpp sizes its default thread count from the machine's cores, not from what a container may use. On a rented A100 whose container could use 13.6 of the host's 128 CPUs, the default of 128 threads made PP erratic (medians ~1,700–1,900 t/s, standard deviation ~12%); with `-t 13`, PP was ~8,500 t/s with a standard deviation under 1%, and TG was ~200 t/s either way. Machines without such a limit (a Mac, a Raspberry Pi) keep llama.cpp's default, exactly as before.
+
+Each depth is run on its own, so the cool-down pause can come before it. Reference command for one model at one depth (where threads are capped, both commands also get `-t N`):
 
 ```sh
 llama-bench -m MODEL.gguf -p 512 -n 128 -d 8192 -r 7 \
@@ -103,7 +105,18 @@ MLX runs use the same depths, prompt and output lengths, repetitions, warm-up an
 
 ### Memory needed per depth
 
-For each standard model and depth, the machine-readable model list publishes the **memory needed**: the memory llama.cpp v1.2.0 reserves for the model, its context cache and its working buffers at that depth, measured once on reference runs. Before each depth the CLI compares it, plus a margin, with the machine's usable memory, and skips a depth that cannot fit (section 3). *(The table is filled from reference runs with the pinned build before v0.2 is final.)*
+For each standard model and depth, the machine-readable model list (`spec/v0.2/models.json`, `memory_needed_mib`) publishes the **memory needed**: the memory llama.cpp v1.2.0 reserves for the model, its context cache and its working buffers at that depth, measured once on reference runs. Before each depth the CLI compares it, plus a margin, with the machine's usable memory, and skips a depth that cannot fit (section 3).
+
+Measured with llama.cpp v1.2.0 on an M4 MacBook Air (Metal; the two smaller models) and an NVIDIA A100 80 GB (CUDA; all six), taking the larger figure where both ran, in GB (10⁹ bytes; the model list gives MiB). Every figure is in [`experiments/memory-v1.2.0-20261230/`](experiments/memory-v1.2.0-20261230/).
+
+| Model | Depth 0 | 8K | 32K |
+|---|---|---|---|
+| Qwen3-4B-Instruct-2507 | 3.2 GB | 4.5 GB | 8.1 GB |
+| Qwen3.5-9B | 6.5 GB | 6.8 GB | 7.7 GB |
+| gpt-oss-20b | 12.6 GB | 12.8 GB | 13.5 GB |
+| Qwen3.8-27B | 18.0 GB | 18.5 GB | 20.2 GB |
+| Gemma 4 26B-A4B | 18.3 GB | 18.7 GB | 19.3 GB |
+| gpt-oss-120b | 63.9 GB | 64.2 GB | 65.2 GB |
 
 ## 7. Standard Model Set
 
@@ -152,12 +165,12 @@ The quantization is **Q4_K_M**, except for the two gpt-oss models, which use Ope
 | **Hardware** | GPU model(s), count, and memory of each; CPU model; system RAM. Apple Silicon: chip and unified memory. Single-board computers: board model |
 | **Software** | OS and version (and kernel on Linux); GPU driver version (and CUDA or ROCm version); runtime name, version and build commit; backend (CUDA, Metal, ROCm, Vulkan, CPU). For MLX: `mlx` and `mlx-lm` versions |
 | **Model** | Repository, revision, file name, SHA-256 hash, format, quantization |
-| **Settings actually used** | GPU layers offloaded, flash attention, KV-cache type, batch / micro-batch, threads, multi-GPU split. These are the values the runtime reports, not only the values requested |
+| **Settings actually used** | GPU layers offloaded, flash attention, KV-cache type, batch / micro-batch, threads (llama.cpp's default or the cap, section 6), multi-GPU split. These are the values the runtime reports, not only the values requested |
 | **Results** | For each depth and metric: median and standard deviation of repeats 3–7, all 7 raw values, and any note (section 10); or "did not fit" / "did not fit (predicted)" with the memory figures |
 | **Sustained speed** | Every TG value of the 10-minute test with its time, the sustained TG and the drop |
 | **Memory** | For each depth: memory reserved by llama.cpp for the model, the context cache and the working buffers, and the total, as read from its log |
 | **Power and temperature** | Where the platform reports them without admin rights, read before and after each measurement and labelled with their **scope**: GPU card power and temperature (NVIDIA); whole-computer input power (MacBooks on AC power); board power and chip temperature (Raspberry Pi 5). Throttle reports where reliable (NVIDIA clock-throttle reasons; Raspberry Pi throttle flags) |
-| **Raw log** | The runtime's output, with the privacy scrubbing below applied, **except** two kinds of verbose debug line, which are left out and **counted**: `llama_graph_n_input_tensors: …` (compute-graph wiring, repeated for every test) and `create_tensor: loading tensor …` (one line per weight tensor at load) |
+| **Raw log** | The runtime's output, with the privacy scrubbing below applied, **except** two kinds of verbose debug line, which are left out and **counted**: `llama_graph_n_input_tensors: …` (compute-graph wiring, repeated for every test) and `create_tensor: loading tensor …` (one line per weight tensor at load). In the **sustained test's file**, the raw log keeps the **first run's** full output; later runs' output (the same start-up lines every run) is left out and the number of runs left out is **counted**, except that a run that failed keeps its output, so errors stay visible |
 
 **Never recorded:** hostname, username, serial numbers, IP addresses, or personal file paths. The CLI replaces the user's home folder with `~`, and the username with `<user>` where it appears as a folder name, in the raw log before saving.
 
@@ -231,7 +244,7 @@ Candidates, not commitments. Each would be an addition (section 12), so existing
 
 ## Changes from v0.1
 
-Each change was decided from real v0.1 runs on an M4 MacBook Air 16 GB, an RTX 4090, 2× RTX 5090 and a Raspberry Pi 5. The reasoning for each is in [`spec/v0.2/decisions.md`](spec/v0.2/decisions.md); the evidence (the cool-down experiment script and its raw output) is in [`experiments/`](experiments/).
+Each change was decided from real v0.1 runs on an M4 MacBook Air 16 GB, an RTX 4090, 2× RTX 5090 and a Raspberry Pi 5; two corrections (threads, and the sustained file's raw log) came from the v0.2 reference runs on the M4 MacBook Air and a rented A100. The reasoning for each is in [`spec/v0.2/decisions.md`](spec/v0.2/decisions.md); the evidence (experiment scripts and their raw output) is in [`experiments/`](experiments/).
 
 | # | Change | v0.1 → v0.2 | Why (evidence) |
 | --- | --- | --- | --- |
@@ -239,12 +252,13 @@ Each change was decided from real v0.1 runs on an M4 MacBook Air 16 GB, an RTX 4
 | 2 | Cool-down | None → a 60-second pause before each depth | On the MacBook Air, the same measurement ran 18.9% (PP) and 12.0% (TG) slower straight after 5 minutes of load; 30 s of rest recovered most of it, 60 s all of it. Machines with fans showed no effect |
 | 3 | Sustained speed | New metric: 10 minutes of continuous generation | Slowing when hot is real information: the MacBook Air held 36.5 t/s for 3 minutes, then fell 16% by minute 10 and 18.5% by minute 15 |
 | 4 | "Slowed during measurement" note | New, shown with the result | A steady slide within a measurement is noted, not hidden. macOS reported no thermal warning while the Mac ran 19% slower, so the note is based on the measurements |
-| 5 | Raw log | Full output → two verbose debug line types left out and counted | They were 75–92% of every log; a qwen3-4b result file drops from ~1.3 MB to ~95 KB. No check uses them |
-| 6 | Memory and time to first token | New: memory per depth recorded; time to first token defined | Read from llama.cpp's log at no extra cost (qwen3-4b on the Mac: ~3.3 / ~4.5 / ~8.1 GB at 0 / 8K / 32K) |
+| 5 | Raw log | Full output → two verbose debug line types left out and counted; in the sustained file, only the first run's output kept, the other runs counted | They were 75–92% of every log; a qwen3-4b result file drops from ~1.3 MB to ~95 KB. No check uses them. The M4 MacBook Air's sustained file was 559 KB, 539 KB of it the same 54 Metal start-up lines repeated for each of its 143 runs |
+| 6 | Memory and time to first token | New: memory per depth recorded; time to first token defined | Read from llama.cpp's log at no extra cost (qwen3-4b: 3.2 / 4.5 / 8.1 GB at 0 / 8K / 32K, section 6) |
 | 7 | "Did not fit (predicted)" | New | The v0.1 CLI's memory estimate ignored how the context cache grows with depth; a Raspberry Pi 5 spent about two hours at 32K before the system killed the run |
 | 8 | Power and temperature | New: recorded where available, labelled by scope | Not compared: a GPU card's power and a whole computer's power are different things |
 | 9 | Pinned llama.cpp | Daily build b13041 → stable release v1.2.0 (b13368) | llama.cpp now publishes tested stable releases; package managers track them, so more people already have the pinned build |
 | 10 | Comparison groups | New versioning rule | Later versions that only add things keep v0.2 results comparable, so machines are re-run only when measuring itself changes |
+| 11 | Threads | Runtime default → runtime default, capped at the CPUs the process may use | On a rented A100 with a 13.6-CPU container quota on 128 host cores, llama.cpp's default of 128 threads gave PP ~1,700–1,900 t/s with a ~12% standard deviation; `-t 13` gave ~8,500 t/s within 1%. Machines without a limit are unchanged |
 
 ---
 

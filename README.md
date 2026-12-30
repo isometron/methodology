@@ -21,7 +21,7 @@ The same GPU, model and quantization can produce very different speeds depending
 
 - [`spec/v0.1/models.json`](spec/v0.1/models.json): the standard model set, with every pinned file's repository, revision, size and SHA-256.
 - [`spec/v0.1/result.schema.json`](spec/v0.1/result.schema.json): the JSON Schema every result file must match (see the [example](spec/v0.1/examples/result-example.json)).
-- Spec v0.2 (draft): [`spec/v0.2/models.json`](spec/v0.2/models.json) adds the memory needed per depth (filled from reference runs before v0.2 is final), and [`spec/v0.2/result.schema.json`](spec/v0.2/result.schema.json) covers model results and the sustained test (see the [model](spec/v0.2/examples/result-example.json) and [sustained](spec/v0.2/examples/sustained-example.json) examples).
+- Spec v0.2 (draft): [`spec/v0.2/models.json`](spec/v0.2/models.json) adds the memory needed per depth (measured on reference runs with llama.cpp v1.2.0), and [`spec/v0.2/result.schema.json`](spec/v0.2/result.schema.json) covers model results and the sustained test (see the [model](spec/v0.2/examples/result-example.json) and [sustained](spec/v0.2/examples/sustained-example.json) examples).
 
 ## Neutrality
 

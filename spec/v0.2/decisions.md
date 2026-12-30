@@ -26,6 +26,7 @@
 | 12 | Concurrent users | **Later** (an addition; own design) |
 | 14 | Predict "did not fit" per depth from published memory needs | **Decided** |
 | 13 | Pin llama.cpp v1.2.0 (b13368); pin stable releases only | **Decided** (subject to a compatibility check) |
+| 15 | Threads: llama.cpp's default, capped at the CPUs the process may use | **Decided** (correction from the reference runs) |
 
 ## 1. Warm-up — decided 2026-12-26
 
@@ -40,7 +41,7 @@
 
 **Options considered:** 6 repeats discarding 1 (misses the Mac's 32K ramp); repeat until stable (variable length, harder to state and check). Chosen for being one fixed rule that covers every case seen.
 
-**Cost:** about 40% more measuring time per measurement.
+**Cost:** 7 repeats instead of 5 (+40% repeats), but much less than 40% more time at depth: llama-bench fills the context once and restores the saved context before later repeats (item 6), so the 2 extra repeats add only their own run time. Computed from the measured speeds on the M4 MacBook Air (qwen3-4b, llama.cpp v1.2.0): about 10 s on a 39 s measurement at depth 0, about 35 s on a 20-minute measurement at 32K. *(Corrected 2026-12-30: the first version said "about 40% more measuring time per measurement".)*
 
 ## 2. Heat: cool-down — decided 2026-12-26
 
@@ -64,7 +65,7 @@
 
 30 s recovered the medians only because the two discarded warm-up repeats were still low (292.9, 297.1, then 312.4, 317.8 …); 60 s left no residue. **Chosen: 60 s**, before each depth rather than each model, because the slowdown begins after about 3–4 minutes of continuous load (2b) and one model's depths together often run longer.
 
-**Cost:** about 3 minutes per model (15–20 minutes for a full run).
+**Cost:** three 60-second pauses per model: 3 minutes, 18 minutes for all six models, plus 1 minute before the sustained test. Measured on the M4 MacBook Air (llama.cpp v1.2.0): qwen3-4b took 25 min 36 s in all, of which 3 minutes were pauses; qwen3.5-9b 14 min 22 s.
 
 **Known limit:** a single long measurement (e.g. 32K on a slow machine) can itself run past 3–4 minutes and slow down partway. That stays in the numbers as real behaviour; flagging it is item 3.
 
@@ -76,7 +77,7 @@
 
 **Evidence** (same experiment, writing speed from cool, back to back, per minute): minutes 1–3 at 36.5 t/s; minute 4 −2%; minute 5 −11%; minute 10 −16%; minute 15 −18.5% and still easing. 10 minutes shows most of the effect; 15 would add 5 minutes to every run for 2.5 points more.
 
-**Cost:** about 11 minutes per run.
+**Cost:** about 11 minutes per run (measured: the 60-second pause and 10 min 1 s of runs, on both the M4 MacBook Air and an A100).
 
 ## 3. Detecting throttling — decided 2026-12-28
 
@@ -114,18 +115,22 @@
 
 **Effect:** a qwen3-4b result file goes from ~1.3 MB to ~95 KB. Anyone can reproduce the full log by running the same command.
 
+**Sustained file (correction, 2026-12-30):** the sustained test starts llama-bench once per 128-token run (without `-v`): 143 times on the M4 MacBook Air, 233 on the A100, and every run prints the same start-up lines. In the M4 MacBook Air's reference run (llama.cpp v1.2.0, Metal), the sustained file was 558,814 bytes, of which the raw log was 538,875: 54 Metal start-up lines (40 of them `ggml_metal_library_compile_all: …`, 11 `ggml_metal_device_init: …`) repeated for each of its 143 runs, about 3.8 KB per run. So in a sustained file the raw log keeps the **first run's full output**; later runs' output is left out and **counted**, in the same `log_omitted` record, as `sustained_runs_after_first`. A later run that **fails** keeps its output, so errors stay visible. The file drops to about 24 KB (computed: the same file with one run's output). Options considered: keep every run (the file is ~95% repeated lines); keep no run output (loses the backend's start-up lines, which show what the sustained test actually ran on).
+
 ## 6. 64K depth — deferred 2026-12-28
 
 **Decision:** not in v0.2.
 
-**Why:** llama-bench refills the context before every repeat, and PP and TG are separate tests, so under v0.2 each depth means 16 fills (2 tests × (1 warm-up + 7 repeats)). Estimated from v0.1 PP at 0/8K/32K (1/PP fitted linearly in depth):
+**Why:** the context cache doubles from 32K to 64K, so many more machines would record "did not fit", and on slow machines 64K would cost about an hour per model (below).
+
+**Time (corrected 2026-12-30).** The first version of this item **was wrong**. It assumed llama-bench refills the context before every repeat, so that each depth meant 16 fills (2 tests × (1 warm-up + 7 repeats)), and **estimated ~77 minutes per model at 32K** on the M4 MacBook Air (and "~1 hour in v0.1"). Measured with llama.cpp v1.2.0: qwen3-4b at 32K took **20 minutes** on the M4 MacBook Air, and **26 minutes for the whole model** (25 min 36 s, three depths and three pauses). llama-bench fills the context once and restores the saved context before later repeats: `state_read_meta: cell_count = 32768` appears 13 times in that measurement's log. Fill time per depth, estimated from v0.1 PP at 0/8K/32K (1/PP fitted linearly in depth):
 
 | Machine | Fill 32K | Fill 64K |
 |---|---|---|
 | M4 MacBook Air, qwen3-4b | ~4.8 min | ~16 min (PP ~39 t/s at 64K) |
 | RTX 4090, gemma4-26b-a4b | ~6 s | ~12 s |
 
-64K would cost about 4 hours per model on the MacBook Air, mostly flagged "slowed during measurement" (each fill alone exceeds the ~3-minute heat point), and the doubled KV cache would make many models "did not fit". (For scale: 32K under v0.2 is ~77 minutes per model on that Mac, ~1 hour in v0.1.)
+Scaling the measured 32K time by that fill-time ratio (~16 / ~4.8 min, ≈3.3×), 64K would take about 20 × 3.3 ≈ 66 minutes, **about an hour per model** on that Mac (the first version said "about 4 hours", from the wrong 32K figure). The decision stands for the reasons above: memory doubles, many machines would record "did not fit", and about an hour per model on slow machines. It is an addition (6b), so it can come later without re-runs.
 
 ## 6b. Versioning: additions keep comparability — decided 2026-12-28
 
@@ -200,3 +205,26 @@ Example (M4 MacBook Air, qwen3-4b, v0.1 log): model 2,680 MiB; context cache 72 
 **Why:** the v0.1 CLI estimated fit as file size + 10% + a flat 1 GB for the context cache, far too low at depth (qwen3-4b's cache alone is ~4.7 GB at 32K). The Raspberry Pi 5 spent about two hours at 32K before the system killed it (v0.1 run, 18 December 2026). Measured per-depth figures make the prediction exact enough to skip such depths.
 
 **Not a measurement change:** it changes only what is attempted; how anything is measured is unchanged.
+
+**Figures (filled 2026-12-30):** `memory_needed_mib` in `spec/v0.2/models.json` and the table in spec section 6 come from the reference runs (every figure in `experiments/memory-v1.2.0-20261230/memory.csv`) with llama.cpp v1.2.0 on 30 December 2026: an M4 MacBook Air 16 GB (Metal: qwen3-4b and qwen3.5-9b) and a RunPod A100-SXM4-80GB (CUDA: all six models). For each model and depth, the figure is the larger `memory.total_mib` of the two backends where both ran (they agreed except qwen3.5-9b at 32K: 7,330.8 MiB on Metal, 7,338.8 on CUDA), rounded up to a whole MiB; the other four models use the A100's figure. Every model fitted at every depth on the A100, so none is computed from a formula. The Raspberry Pi 5 (CPU) reference run may raise a figure; if it does, the table takes the larger one.
+
+## 15. Threads — decided 2026-12-30
+
+**Change** (§6): llama.cpp's default thread count, **capped at the number of CPUs the process may actually use**: the container's CPU quota (cgroup v2 `cpu.max`, or v1 `cpu.cfs_quota_us` / `cpu.cfs_period_us`), floored to whole CPUs and at least 1, or the CPUs in the process's affinity mask, if fewer. When that is fewer than the machine's CPUs, the CLI passes `-t N`; otherwise it passes nothing, so machines without a limit (a Mac, a Raspberry Pi) run exactly as before. The threads used are recorded, as before. (Draft v0.2: "runtime default".)
+
+**Why:** llama.cpp sizes its default from the machine's cores, not from the container's quota. In the A100 reference run (RunPod A100-SXM4-80GB, container quota 13.6 CPUs, `cpu.max` `1360000 100000`, 128 host cores), llama.cpp used 128 threads, and PP came out erratic while TG was steady: across the six models and three depths, PP medians were 946–2,522 t/s and 15 of the 18 PP measurements were labelled "unstable" (standard deviation 10–43% of the median), while every TG measurement's standard deviation was under 1%. The likely cause: 128 threads share 13.6 CPUs' worth of time, so the CPU-side work of each step waits on the quota; TG's steps are small enough not to notice.
+
+**Evidence** (`experiments/threads-a100-20261230/`: the thread test, the `cpu.max` line and the A100 run's log). qwen3-4b, depth 0, llama.cpp v1.2.0, `-p 512 -n 128 -r 7` with the standard settings, two runs each, alternating; medians and standard deviations of repeats 3–7:
+
+| Threads | PP samples (t/s) | PP median | PP sd | TG |
+|---|---|---|---|---|
+| 128 (default) | 2314, 2247, 1720, 1708, 1883, 2214, 1726 | 1,726 | 12.5% | 199 |
+| 13 | 7939, 8495, 8491, 8508, 8463, 8511, 8514 | 8,508 | 0.2% | 200 |
+| 128 (default) | 2008, 1707, 1892, 2234, 1707, 1890, 2235 | 1,892 | 12.4% | 200 |
+| 13 | 6811, 7445, 8373, 8518, 8520, 8517, 8520 | 8,518 | 0.8% | 200 |
+
+With the default, PP was about a fifth of PP with `-t 13`, and most PP measurements would be labelled "unstable" (section 10) and left out of comparisons.
+
+**Options considered:** always pass all of the machine's CPUs (would change results on Macs, where llama.cpp's default uses the 4 performance cores of the M4, not all 10); leave the default (wrong in containers, as above); a fixed number (wrong on every machine but one). The cap changes nothing where there is no limit, so no existing reference result changes.
+
+**Not a change for most machines:** on machines without a quota or affinity limit, the command is identical. In containers it changes the measurement, so it belongs in v0.2 itself, which is still a draft: no v0.2 results are published under the old rule. The A100 run's PP figures are not used as reference speeds; its memory figures (item 14) are.

@@ -1,0 +1,117 @@
+Machine: NVIDIA A100-SXM4-80GB (80 GB), Ubuntu 24.04
+
+llama.cpp 1.2.0-dev (build 13368, commit 7b923e60a) at ~/run/llama-b13368/llama-bench
+
+Downloading qwen3-4b: 2.50 / 2.50 GB (100%)
+Verifying Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf (SHA-256)...
+Sustained test: cooling down (60 s)
+Sustained test: 10 minutes of writing with qwen3-4b (started 19:57)
+Sustained writing speed: 199 t/s after 10 minutes (+0%); saved isometron-results/20261230-195705_sustained.json
+qwen3-4b: benchmarking at depths 0, 8K, 32K. 32K takes the longest (up to an hour for larger models).
+qwen3-4b: cooling down (60 s) before depth 0
+qwen3-4b: depth 0 started (20:08)
+qwen3-4b: depth 0 done in 46s: PP 1708 ± 352, TG 200 ± 0
+qwen3-4b: cooling down (60 s) before depth 8K
+qwen3-4b: depth 8K started (20:09)
+qwen3-4b: depth 8K done in 17s: PP 1698 ± 737, TG 171 ± 1
+qwen3-4b: cooling down (60 s) before depth 32K
+qwen3-4b: depth 32K started (20:11)
+qwen3-4b: depth 32K done in 41s: PP 2427 ± 438, TG 127 ± 0
+qwen3-4b: done in 4m44s, saved isometron-results/20261230-200706_qwen3-4b.json
+Downloading qwen3.5-9b: 6.17 / 6.17 GB (100%)
+Verifying Qwen_Qwen3.5-9B-Q4_K_M.gguf (SHA-256)...
+qwen3.5-9b: benchmarking at depths 0, 8K, 32K. 32K takes the longest (up to an hour for larger models).
+qwen3.5-9b: cooling down (60 s) before depth 0
+qwen3.5-9b: depth 0 started (20:14)
+qwen3.5-9b: depth 0 done in 1m25s: PP 1686 ± 231, TG 150 ± 0
+qwen3.5-9b: cooling down (60 s) before depth 8K
+qwen3.5-9b: depth 8K started (20:17)
+qwen3.5-9b: depth 8K done in 17s: PP 1983 ± 556, TG 146 ± 0
+qwen3.5-9b: cooling down (60 s) before depth 32K
+qwen3.5-9b: depth 32K started (20:18)
+qwen3.5-9b: depth 32K done in 31s: PP 2045 ± 654, TG 136 ± 0
+qwen3.5-9b: done in 5m12s, saved isometron-results/20261230-201359_qwen3.5-9b.json
+Downloading gpt-oss-20b: 12.11 / 12.11 GB (100%)
+Verifying gpt-oss-20b-MXFP4.gguf (SHA-256)...
+gpt-oss-20b: benchmarking at depths 0, 8K, 32K. 32K takes the longest (up to an hour for larger models).
+gpt-oss-20b: cooling down (60 s) before depth 0
+gpt-oss-20b: depth 0 started (20:21)
+gpt-oss-20b: depth 0 done in 59s: PP 2522 ± 356, TG 218 ± 1
+gpt-oss-20b: cooling down (60 s) before depth 8K
+gpt-oss-20b: depth 8K started (20:22)
+gpt-oss-20b: depth 8K done in 15s: PP 1971 ± 651, TG 210 ± 1
+gpt-oss-20b: cooling down (60 s) before depth 32K
+gpt-oss-20b: depth 32K started (20:24)
+gpt-oss-20b: depth 32K done in 29s: PP 2187 ± 480, TG 194 ± 0
+gpt-oss-20b: done in 4m43s, saved isometron-results/20261230-202000_gpt-oss-20b.json
+Downloading qwen3.8-27b: 17.44 / 17.44 GB (100%)
+Verifying Qwen3.8-27B-Q4_K_M.gguf (SHA-256)...
+qwen3.8-27b: benchmarking at depths 0, 8K, 32K. 32K takes the longest (up to an hour for larger models).
+qwen3.8-27b: cooling down (60 s) before depth 0
+qwen3.8-27b: depth 0 started (20:31)
+qwen3.8-27b: depth 0 done in 27s: PP 1042 ± 124, TG 51.9 ± 0.0
+qwen3.8-27b: cooling down (60 s) before depth 8K
+qwen3.8-27b: depth 8K started (20:33)
+qwen3.8-27b: depth 8K done in 35s: PP 1215 ± 123, TG 51.1 ± 0.0
+qwen3.8-27b: cooling down (60 s) before depth 32K
+qwen3.8-27b: depth 32K started (20:35)
+qwen3.8-27b: depth 32K done in 1m0s: PP 946 ± 95, TG 48.9 ± 0.0
+qwen3.8-27b: done in 5m2s, saved isometron-results/20261230-203057_qwen3.8-27b.json
+Downloading gemma4-26b-a4b: 17.04 / 17.04 GB (100%)
+Verifying google_gemma-4-26B-A4B-it-Q4_K_M.gguf (SHA-256)...
+gemma4-26b-a4b: benchmarking at depths 0, 8K, 32K. 32K takes the longest (up to an hour for larger models).
+gemma4-26b-a4b: cooling down (60 s) before depth 0
+gemma4-26b-a4b: depth 0 started (20:39)
+gemma4-26b-a4b: depth 0 done in 51s: PP 1739 ± 344, TG 153 ± 0
+gemma4-26b-a4b: cooling down (60 s) before depth 8K
+gemma4-26b-a4b: depth 8K started (20:41)
+gemma4-26b-a4b: depth 8K done in 19s: PP 2220 ± 725, TG 146 ± 0
+gemma4-26b-a4b: cooling down (60 s) before depth 32K
+gemma4-26b-a4b: depth 32K started (20:43)
+gemma4-26b-a4b: depth 32K done in 36s: PP 1884 ± 120, TG 139 ± 0
+gemma4-26b-a4b: done in 4m46s, saved isometron-results/20261230-203855_gemma4-26b-a4b.json
+Downloading gpt-oss-120b: 63.39 / 63.39 GB (100%)
+Verifying gpt-oss-120b-MXFP4.gguf (SHA-256)...
+gpt-oss-120b: benchmarking at depths 0, 8K, 32K. 32K takes the longest (up to an hour for larger models).
+gpt-oss-120b: cooling down (60 s) before depth 0
+gpt-oss-120b: depth 0 started (20:49)
+gpt-oss-120b: depth 0 done in 25s: PP 1660 ± 205, TG 154 ± 0
+gpt-oss-120b: cooling down (60 s) before depth 8K
+gpt-oss-120b: depth 8K started (20:50)
+gpt-oss-120b: depth 8K done in 30s: PP 1434 ± 38, TG 147 ± 0
+gpt-oss-120b: cooling down (60 s) before depth 32K
+gpt-oss-120b: depth 32K started (20:51)
+gpt-oss-120b: depth 32K done in 48s: PP 1262 ± 233, TG 136 ± 0
+gpt-oss-120b: done in 4m42s, saved isometron-results/20261230-204800_gpt-oss-120b.json
+
+NVIDIA A100-SXM4-80GB (80 GB) · llama.cpp 1.2.0-dev b13368 (CUDA) · spec v0.2
+
+MODEL           DEPTH  PP (tok/s)  TG (tok/s)
+qwen3-4b        0      1708 ± 352  200 ± 0
+qwen3-4b        8K     1698 ± 737  171 ± 1
+qwen3-4b        32K    2427 ± 438  127 ± 0
+qwen3.5-9b      0      1686 ± 231  150 ± 0
+qwen3.5-9b      8K     1983 ± 556  146 ± 0
+qwen3.5-9b      32K    2045 ± 654  136 ± 0
+gpt-oss-20b     0      2522 ± 356  218 ± 1
+gpt-oss-20b     8K     1971 ± 651  210 ± 1
+gpt-oss-20b     32K    2187 ± 480  194 ± 0
+qwen3.8-27b     0      1042 ± 124  51.9 ± 0.0
+qwen3.8-27b     8K     1215 ± 123  51.1 ± 0.0
+qwen3.8-27b     32K    946 ± 95    48.9 ± 0.0
+gemma4-26b-a4b  0      1739 ± 344  153 ± 0
+gemma4-26b-a4b  8K     2220 ± 725  146 ± 0
+gemma4-26b-a4b  32K    1884 ± 120  139 ± 0
+gpt-oss-120b    0      1660 ± 205  154 ± 0
+gpt-oss-120b    8K     1434 ± 38   147 ± 0
+gpt-oss-120b    32K    1262 ± 233  136 ± 0
+
+Sustained writing speed: 199 t/s after 10 minutes (+0%)
+Warning: qwen3-4b: unstable (a metric varied by more than 10% across repeats 3-7; close other apps and run again)
+Warning: qwen3.5-9b: unstable (a metric varied by more than 10% across repeats 3-7; close other apps and run again)
+Warning: gpt-oss-20b: unstable (a metric varied by more than 10% across repeats 3-7; close other apps and run again)
+Warning: qwen3.8-27b: unstable (a metric varied by more than 10% across repeats 3-7; close other apps and run again)
+Warning: gemma4-26b-a4b: unstable (a metric varied by more than 10% across repeats 3-7; close other apps and run again)
+Warning: gpt-oss-120b: unstable (a metric varied by more than 10% across repeats 3-7; close other apps and run again)
+
+Results saved to isometron-results
