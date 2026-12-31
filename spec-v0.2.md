@@ -232,6 +232,13 @@ Every published number states:
 - Changes are proposed and discussed in public as GitHub issues in this repository, and every new version lists what changed and why, with the evidence.
 - Clarifications explain how results are compared and shown, never how they are measured, so results stay comparable within the version. They are dated and listed with the version.
 
+## Clarifications (30 December 2026)
+
+These explain sections 3, 6 and 8. They don't change how anything is measured.
+
+1. **When `-t` is passed (section 6, Threads).** The threads used are the smaller of llama.cpp's default (its count of the machine's physical cores) and the CPUs the process may use. So `-t N` is passed only when the CPU limit is below llama.cpp's default; on a machine whose limit is at or above that default, nothing is passed, as on a machine with no limit.
+2. **The memory figure in a "did not fit (predicted)" result (sections 3, 6 and 8).** `need_mib` is the published figure for that model and depth (section 6), not that figure plus the margin. The margin is used only when comparing it with the machine's usable memory.
+
 ## 13. Planned for Later Versions
 
 Candidates, not commitments. Each would be an addition (section 12), so existing v0.2 results would stay comparable:
