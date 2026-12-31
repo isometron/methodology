@@ -1,4 +1,4 @@
-# Spec v0.2: decisions log (working draft)
+# Spec v0.2: decisions log
 
 *Started December 26, 2026. Each decision records what changes, why, and the evidence, so spec v0.2's "Changes from v0.1" section and the public issues can be written from it.*
 
@@ -227,4 +227,4 @@ With the default, PP was about a fifth of PP with `-t 13`, and most PP measureme
 
 **Options considered:** always pass all of the machine's CPUs (would change results on Macs, where llama.cpp's default uses the 4 performance cores of the M4, not all 10); leave the default (wrong in containers, as above); a fixed number (wrong on every machine but one). The cap changes nothing where there is no limit, so no existing reference result changes.
 
-**Not a change for most machines:** on machines without a quota or affinity limit, the command is identical. In containers it changes the measurement, so it belongs in v0.2 itself, which is still a draft: no v0.2 results are published under the old rule. The A100 run's PP figures are not used as reference speeds; its memory figures (item 14) are.
+**Not a change for most machines:** on machines without a quota or affinity limit, the command is identical. In containers it changes the measurement, so it belongs in v0.2 itself, decided while v0.2 was still a draft: no v0.2 results were published under the old rule. The A100 run's PP figures are not used as reference speeds; its memory figures (item 14) are.
