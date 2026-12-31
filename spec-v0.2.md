@@ -1,6 +1,6 @@
 # Isometron Benchmark Specification v0.2
 
-*Status: **final**, 31 December 2026. It was open for public comment from 28 to 31 December 2026 as [PR #11](https://github.com/isometron/methodology/pull/11), with one [GitHub issue](https://github.com/isometron/methodology/issues?q=label%3Aspec-v0.2) per change. Proposals for later versions are welcome as new issues. What changed from v0.1, and why, is listed in [Changes from v0.1](#changes-from-v01), with the evidence for each change.*
+*Status: **final**, 30 December 2026. It was open for public comment from 28 to 30 December 2026 as [PR #11](https://github.com/isometron/methodology/pull/11), with one [GitHub issue](https://github.com/isometron/methodology/issues?q=label%3Aspec-v0.2) per change. Proposals for later versions are welcome as new issues. What changed from v0.1, and why, is listed in [Changes from v0.1](#changes-from-v01), with the evidence for each change.*
 
 This document defines how Isometron measures local LLM performance: what is measured, how runs are configured, what every result records, and when two results count as a fair comparison. The [Isometron CLI](https://github.com/isometron/cli) implements it, and [isometron.dev](https://isometron.dev) only compares results that follow it.
 

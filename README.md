@@ -2,7 +2,7 @@
 
 How Isometron measures local LLM performance: what gets tested, how tests run, what gets recorded, and how results are compared.
 
-> **Status:** [spec v0.2](spec-v0.2.md) is the current version (final, 31 December 2026); [spec v0.1](spec-v0.1.md) results stay published and are compared only with each other. Proposals are welcome as GitHub issues.
+> **Status:** [spec v0.2](spec-v0.2.md) is the current version (final, 30 December 2026); [spec v0.1](spec-v0.1.md) results stay published and are compared only with each other. Proposals are welcome as GitHub issues.
 
 ## Why a published methodology
 
