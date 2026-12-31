@@ -1,0 +1,27 @@
+measurement       PP t/s  vs cool   TG t/s  vs cool  PP drift  CPU limit
+baseline           317.7             36.13              +0.3%          -
+rest-0             257.7   -18.9%    31.81   -12.0%     +2.4%          -
+rest-30            318.3    +0.2%    36.31    +0.5%     +1.9%          -
+rest-60            318.5    +0.3%    36.70    +1.6%     +0.1%          -
+rest-120           318.6    +0.3%    35.87    -0.7%     +0.2%          -
+rest-300           317.8    +0.0%    36.42    +0.8%     +0.2%          -
+
+Medians use repeats 3-7 (v0.2 warm-up rule). 'PP drift' is repeat 7 vs repeat 3.
+Pick the shortest rest whose PP and TG are within about 2% of the cool baseline.
+
+Sustained curve (writing speed, depth 0), per minute vs the first minute:
+  minute  1:   36.54 t/s   +0.0%
+  minute  2:   36.75 t/s   +0.6%
+  minute  3:   36.62 t/s   +0.2%
+  minute  4:   35.73 t/s   -2.2%
+  minute  5:   32.48 t/s  -11.1%
+  minute  6:   31.58 t/s  -13.6%
+  minute  7:   31.53 t/s  -13.7%
+  minute  8:   31.15 t/s  -14.8%
+  minute  9:   30.97 t/s  -15.2%
+  minute 10:   30.68 t/s  -16.1%
+  minute 11:   30.36 t/s  -16.9%
+  minute 12:   30.24 t/s  -17.2%
+  minute 13:   30.01 t/s  -17.9%
+  minute 14:   29.81 t/s  -18.4%
+  minute 15:   29.77 t/s  -18.5%

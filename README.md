@@ -2,7 +2,7 @@
 
 How Isometron measures local LLM performance: what gets tested, how tests run, what gets recorded, and how results are compared.
 
-> **Status:** [spec v0.1](spec-v0.1.md) is a draft for public comment. Comments and proposals are welcome as GitHub issues.
+> **Status:** [spec v0.2](spec-v0.2.md) is the current version (final, 30 December 2026); [spec v0.1](spec-v0.1.md) results stay published and are compared only with each other. Proposals are welcome as GitHub issues.
 
 ## Why a published methodology
 
@@ -21,6 +21,7 @@ The same GPU, model and quantization can produce very different speeds depending
 
 - [`spec/v0.1/models.json`](spec/v0.1/models.json): the standard model set, with every pinned file's repository, revision, size and SHA-256.
 - [`spec/v0.1/result.schema.json`](spec/v0.1/result.schema.json): the JSON Schema every result file must match (see the [example](spec/v0.1/examples/result-example.json)).
+- Spec v0.2: [`spec/v0.2/models.json`](spec/v0.2/models.json) adds the memory needed per depth (measured on reference runs with llama.cpp v1.2.0), and [`spec/v0.2/result.schema.json`](spec/v0.2/result.schema.json) covers model results and the sustained test (see the [model](spec/v0.2/examples/result-example.json) and [sustained](spec/v0.2/examples/sustained-example.json) examples).
 
 ## Neutrality
 

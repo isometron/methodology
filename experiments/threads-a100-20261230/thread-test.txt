@@ -1,0 +1,8 @@
+Thread test, RunPod A100-SXM4-80GB, container CPU quota 13.6 CPUs (cpu.max 1360000/100000), 128 host cores visible.
+llama.cpp v1.2.0 (b13368), qwen3-4b, -p 512 -n 128 -d 0 -r 7 -ngl 999 -fa on -ctk f16 -ctv f16 -b 2048 -ub 512 -o json
+Two runs each, alternating. PP samples (t/s), median of repeats 3-7, relative stddev:
+
+threads=128 (default)  PP [2314, 2247, 1720, 1708, 1883, 2214, 1726]  median 1726  sd 12.5%   TG 199
+threads=13             PP [7939, 8495, 8491, 8508, 8463, 8511, 8514]  median 8508  sd 0.2%    TG 200
+threads=128 (default)  PP [2008, 1707, 1892, 2234, 1707, 1890, 2235]  median 1892  sd 12.4%   TG 200
+threads=13             PP [6811, 7445, 8373, 8518, 8520, 8517, 8520]  median 8518  sd 0.8%    TG 200
