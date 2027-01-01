@@ -1,0 +1,67 @@
+# qwen3-4b, memory lines from llama.cpp's log (llama-bench -v), b13368, CUDA.
+# Two GPUs: the CLI's run, all three depths (each depth loads the model once and builds one context per test).
+load_tensors:   CPU_Mapped model buffer size =   304.28 MiB
+load_tensors:        CUDA0 model buffer size =  1089.97 MiB
+load_tensors:        CUDA1 model buffer size =  1285.94 MiB
+llama_context: constructing llama_context
+llama_kv_cache:      CUDA0 KV buffer size =    38.00 MiB
+llama_kv_cache:      CUDA1 KV buffer size =    34.00 MiB
+llama_kv_cache: size =   72.00 MiB (   512 cells,  36 layers,  1/1 seqs), K (f16):   36.00 MiB, V (f16):   36.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   134.08 MiB
+sched_reserve:      CUDA1 compute buffer size =   323.84 MiB
+sched_reserve:  CUDA_Host compute buffer size =    52.08 MiB
+llama_context: constructing llama_context
+llama_kv_cache:      CUDA0 KV buffer size =    19.00 MiB
+llama_kv_cache:      CUDA1 KV buffer size =    17.00 MiB
+llama_kv_cache: size =   36.00 MiB (   256 cells,  36 layers,  1/1 seqs), K (f16):   18.00 MiB, V (f16):   18.00 MiB
+sched_reserve:      CUDA0 compute buffer size =    33.29 MiB
+sched_reserve:      CUDA1 compute buffer size =    80.74 MiB
+sched_reserve:  CUDA_Host compute buffer size =    12.77 MiB
+load_tensors:   CPU_Mapped model buffer size =   304.28 MiB
+load_tensors:        CUDA0 model buffer size =  1089.97 MiB
+load_tensors:        CUDA1 model buffer size =  1285.94 MiB
+llama_context: constructing llama_context
+llama_kv_cache:      CUDA0 KV buffer size =   646.00 MiB
+llama_kv_cache:      CUDA1 KV buffer size =   578.00 MiB
+llama_kv_cache: size = 1224.00 MiB (  8704 cells,  36 layers,  1/1 seqs), K (f16):  612.00 MiB, V (f16):  612.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   166.08 MiB
+sched_reserve:      CUDA1 compute buffer size =   355.84 MiB
+sched_reserve:  CUDA_Host compute buffer size =    84.08 MiB
+llama_context: constructing llama_context
+llama_kv_cache:      CUDA0 KV buffer size =   627.00 MiB
+llama_kv_cache:      CUDA1 KV buffer size =   561.00 MiB
+llama_kv_cache: size = 1188.00 MiB (  8448 cells,  36 layers,  1/1 seqs), K (f16):  594.00 MiB, V (f16):  594.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   165.08 MiB
+sched_reserve:      CUDA1 compute buffer size =   354.84 MiB
+sched_reserve:  CUDA_Host compute buffer size =    83.08 MiB
+load_tensors:   CPU_Mapped model buffer size =   304.28 MiB
+load_tensors:        CUDA0 model buffer size =  1089.97 MiB
+load_tensors:        CUDA1 model buffer size =  1285.94 MiB
+llama_context: constructing llama_context
+llama_kv_cache:      CUDA0 KV buffer size =  2470.00 MiB
+llama_kv_cache:      CUDA1 KV buffer size =  2210.00 MiB
+llama_kv_cache: size = 4680.00 MiB ( 33280 cells,  36 layers,  1/1 seqs), K (f16): 2340.00 MiB, V (f16): 2340.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   262.08 MiB
+sched_reserve:      CUDA1 compute buffer size =   451.84 MiB
+sched_reserve:  CUDA_Host compute buffer size =   180.08 MiB
+llama_context: constructing llama_context
+llama_kv_cache:      CUDA0 KV buffer size =  2451.00 MiB
+llama_kv_cache:      CUDA1 KV buffer size =  2193.00 MiB
+llama_kv_cache: size = 4644.00 MiB ( 33024 cells,  36 layers,  1/1 seqs), K (f16): 2322.00 MiB, V (f16): 2322.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   261.08 MiB
+sched_reserve:      CUDA1 compute buffer size =   450.84 MiB
+sched_reserve:  CUDA_Host compute buffer size =   179.08 MiB
+
+# One GPU (CUDA_VISIBLE_DEVICES=0), depth 32K, one repeat:
+load_tensors:   CPU_Mapped model buffer size =   304.28 MiB
+load_tensors:        CUDA0 model buffer size =  2375.91 MiB
+llama_context: constructing llama_context
+llama_kv_cache:      CUDA0 KV buffer size =  4680.00 MiB
+llama_kv_cache: size = 4680.00 MiB ( 33280 cells,  36 layers,  1/1 seqs), K (f16): 2340.00 MiB, V (f16): 2340.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   349.27 MiB
+sched_reserve:  CUDA_Host compute buffer size =    52.52 MiB
+llama_context: constructing llama_context
+llama_kv_cache:      CUDA0 KV buffer size =  4644.00 MiB
+llama_kv_cache: size = 4644.00 MiB ( 33024 cells,  36 layers,  1/1 seqs), K (f16): 2322.00 MiB, V (f16): 2322.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   349.02 MiB
+sched_reserve:  CUDA_Host compute buffer size =    52.27 MiB

@@ -239,6 +239,12 @@ These explain sections 3, 6 and 8. They don't change how anything is measured.
 1. **When `-t` is passed (section 6, Threads).** The threads used are the smaller of llama.cpp's default (its count of the machine's physical cores) and the CPUs the process may use. So `-t N` is passed only when the CPU limit is below llama.cpp's default; on a machine whose limit is at or above that default, nothing is passed, as on a machine with no limit.
 2. **The memory figure in a "did not fit (predicted)" result (sections 3, 6 and 8).** `need_mib` is the published figure for that model and depth (section 6), not that figure plus the margin. The margin is used only when comparing it with the machine's usable memory.
 
+## Clarifications (1 January 2027)
+
+This explains section 6. It doesn't change how anything is measured.
+
+3. **Machines with more than one GPU (section 6, Memory needed per depth).** The published figures were measured on one GPU. When llama.cpp splits a model across two GPUs, the model and context cache are divided between them and each GPU adds its own working buffers: measured on two RTX PRO 6000 GPUs, 172–647 MiB more, at most 7.8% of the one-GPU figure, which the CLI's 10% margin covers. Each further GPU adds roughly one more set of working buffers; three or more GPUs were not measured. A depth that is attempted and runs out of memory is recorded as "did not fit". Evidence: [`experiments/multigpu-20270101/`](experiments/multigpu-20270101/).
+
 ## 13. Planned for Later Versions
 
 Candidates, not commitments. Each would be an addition (section 12), so existing v0.2 results would stay comparable:
